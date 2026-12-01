@@ -1,18 +1,16 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import fs from "node:fs";
+import path from "node:path";
 
-const pitch =
-  "Tonight: a 1kg pizza with 160g protein — 20g per slice — that eats like pizza, not diet food. " +
-  "Protein-packed crust: 280g bread flour, 40g vital wheat gluten, 120g 0% Greek yogurt, 50g egg white, 60g water, 10g olive oil, 10g yeast and salt. " +
-  "Top with 110g thick tomato sauce, 140g low-moisture mozzarella, 130g cooked chicken breast, 20g Parmesan, 30g peppers and onion. " +
-  "Pre-bake 5 minutes on hot steel, pat chicken dry: crisp base, no sogginess. Bake at 260°C, 10–12 minutes, till blistered and bubbling. " +
-  "Chewy, molten, savoury: eight slices, one supermarket shop, no compromise.";
+const pitch: string =
+  "Bake this 1 kg high-protein pizza tonight: 168g protein, 21g a slice, 8 slices. Mix 260g bread flour, 50g gluten, 80g Greek yogurt, 60g egg white, 110g water, 5g yeast, 5g salt — dough gives 81g protein, 37g from gluten. Knead 4 min, rest 1h; stretch on parchment-lined pan, par-bake 4 min at 250°C, crisp center. Top: 100g tangy-sweet passata, 150g mozzarella, 150g cooked chicken, 20g Parmesan, 10g pepper/onion — topping adds 87g protein, 46g from chicken. Bake 10 min till rim blisters, chars, cheese melts in stretchy pulls, chicken edges crisp. In 90 min, first bite is hot, chewy.";
 
-const length = [...pitch].length;
-if (length < 1 || length > 600 || pitch.trim().length === 0) {
-  throw new Error(`Pitch must be 1-600 non-whitespace characters, got ${length}`);
+if (pitch.trim().length === 0) {
+  throw new Error("pitch must not be blank");
+}
+if (pitch.length < 1 || pitch.length > 600) {
+  throw new Error("pitch length must be between 1 and 600 characters");
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), pitch, "utf8");
+const outputDir: string = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+fs.mkdirSync(outputDir, { recursive: true });
+fs.writeFileSync(path.join(outputDir, "entry.txt"), pitch, "utf8");
